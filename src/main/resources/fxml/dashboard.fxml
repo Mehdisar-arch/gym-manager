@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gym.controller.DashboardController">
+
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <padding>
+                <Insets top="20" right="16" bottom="20" left="16"/>
+            </padding>
+            <Label text="GymManager" styleClass="title"/>
+            <Button text="Membres"/>
+            <Button text="Abonnements"/>
+            <Button text="Séances"/>
+            <Button fx:id="statsButton" text="Statistiques"/>
+            <Button fx:id="adminUsersButton" text="Utilisateurs"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            <Label fx:id="welcomeLabel" text="Tableau de bord" styleClass="subtitle"/>
+        </VBox>
+    </center>
+</BorderPane>
