@@ -13,6 +13,7 @@ import com.gym.service.StatsService;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -31,6 +32,7 @@ public class DashboardController {
     @FXML private Button statsButton;
     @FXML private StackPane contentArea;
 
+    private Node homeView;
     private Utilisateur utilisateurConnecte;
     private AuthService authService;
     private StatsService statsService;
@@ -40,6 +42,13 @@ public class DashboardController {
         t.setDaemon(true);
         return t;
     });
+
+    @FXML
+    private void initialize() {
+        if (contentArea != null && !contentArea.getChildren().isEmpty()) {
+            homeView = contentArea.getChildren().get(0);
+        }
+    }
 
     public void initialiserSession(Utilisateur utilisateur, boolean estAdministrateur) {
         initialiserSession(utilisateur, estAdministrateur, new AuthService());
@@ -88,6 +97,7 @@ public class DashboardController {
             }
             contentArea.getChildren().setAll(vue);
         } catch (IOException e) {
+            e.printStackTrace();
             if (welcomeLabel != null) {
                 welcomeLabel.setText("Impossible de charger la vue Membres.");
             }
@@ -95,7 +105,47 @@ public class DashboardController {
     }
 
     @FXML
+    private void afficherAbonnements() {
+        chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements — en cours de développement.");
+    }
+
+    @FXML
+    private void afficherSeances() {
+        chargerVueOuPlaceholder("/fxml/seances.fxml", "Module Séances — en cours de développement.");
+    }
+
+    @FXML
+    private void afficherUtilisateurs() {
+        chargerVueOuPlaceholder("/fxml/users.fxml", "Module Utilisateurs — en cours de développement.");
+    }
+
+    private void chargerVueOuPlaceholder(String resourcePath, String fallbackText) {
+        if (contentArea == null) {
+            return;
+        }
+        var url = getClass().getResource(resourcePath);
+        if (url == null) {
+            Label placeholder = new Label(fallbackText);
+            placeholder.setStyle("-fx-font-size: 16px; -fx-padding: 24;");
+            contentArea.getChildren().setAll(placeholder);
+            return;
+        }
+        try {
+            Parent vue = FXMLLoader.load(url);
+            contentArea.getChildren().setAll(vue);
+        } catch (IOException e) {
+            e.printStackTrace();
+            if (welcomeLabel != null) {
+                welcomeLabel.setText("Erreur de chargement : " + resourcePath);
+            }
+        }
+    }
+
+    @FXML
     private void handleRefreshStats() {
+        if (contentArea != null && homeView != null) {
+            contentArea.getChildren().setAll(homeView);
+        }
         chargerStatistiquesAsync(true);
     }
 
