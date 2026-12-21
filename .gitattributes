@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.java text eol=lf working-tree-encoding=UTF-8
+*.fxml text eol=lf working-tree-encoding=UTF-8
+*.xml text eol=lf working-tree-encoding=UTF-8
+*.sql text eol=lf working-tree-encoding=UTF-8
+*.ps1 text eol=crlf

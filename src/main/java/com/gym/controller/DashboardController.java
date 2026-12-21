@@ -167,8 +167,8 @@ public class DashboardController {
             Parent vue = loader.load();
             StatistiquesController controller = loader.getController();
             if (controller != null) {
-                controller.initialiser(utilisateurConnecte, authService);
-            }
+    controller.initialiser(utilisateurConnecte, authService, statsService);
+}
             contentArea.getChildren().setAll(vue);
             chargerStatistiquesAsync(true);
         } catch (Exception e) {

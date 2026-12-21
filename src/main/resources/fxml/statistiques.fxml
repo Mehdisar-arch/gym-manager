@@ -22,7 +22,7 @@
             </padding>
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <Label text="Statistiques" style="-fx-font-size: 22px; -fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
-                <Button text="Actualiser" onAction="#chargerStatistiques" style="-fx-padding: 6 14;"/>
+                <Button text="Actualiser" onAction="#chargerStatistiques" minWidth="96" style="-fx-padding: 6 14;"/>
             </HBox>
             <GridPane hgap="12" vgap="12">
                 <columnConstraints>
@@ -59,10 +59,10 @@
             <Label text="Abonnements expirant sous 7 jours" style="-fx-font-weight: bold;"/>
             <TableView fx:id="expirantsTable" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colMembre" text="Membre" prefWidth="240"/>
-                    <TableColumn fx:id="colType" text="Type" prefWidth="180"/>
-                    <TableColumn fx:id="colDateFin" text="Date fin" prefWidth="140"/>
-                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="130"/>
+                    <TableColumn fx:id="colMembre" text="Membre" prefWidth="250"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="190"/>
+                    <TableColumn fx:id="colDateFin" text="Date fin" prefWidth="150"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="150"/>
                 </columns>
             </TableView>
             <Label fx:id="statusLabel" text=""/>

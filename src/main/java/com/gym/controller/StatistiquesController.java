@@ -5,10 +5,12 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.gym.dao.AbonnementDAO;
+import com.gym.dao.StatistiquesJdbcDAO;
 import com.gym.model.Abonnement;
 import com.gym.model.Utilisateur;
+import com.gym.service.AbonnementService;
 import com.gym.service.AuthService;
-import com.gym.service.MembreService;
+import com.gym.service.StatsService;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,6 +21,11 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
 public class StatistiquesController {
+
+    private static final String DEFAULT_JDBC_URL =
+        "jdbc:mysql://localhost:3306/gym_manager?createDatabaseIfNotExist=true&serverTimezone=UTC&useSSL=false";
+    private static final String DEFAULT_JDBC_USER = "root";
+    private static final String DEFAULT_JDBC_PASSWORD = "";
 
     @FXML private Label membresActifsLabel;
     @FXML private Label revenusMoisLabel;
@@ -33,14 +40,18 @@ public class StatistiquesController {
     @FXML private Label statusLabel;
 
     private AuthService authService;
-    private MembreService membreService;
+    private StatsService statsService;
     private final AbonnementDAO abonnementDAO = new AbonnementDAO();
     private final ObservableList<Abonnement> expirantsList = FXCollections.observableArrayList();
 
     public void initialiser(Utilisateur utilisateur, AuthService authService) {
+        initialiser(utilisateur, authService, creerStatsServiceParDefaut());
+    }
+
+    public void initialiser(Utilisateur utilisateur, AuthService authService, StatsService statsService) {
         this.authService = (authService != null) ? authService : new AuthService();
-        this.membreService = new MembreService(this.authService);
-        chargerStatistiques();
+        this.statsService = (statsService != null) ? statsService : creerStatsServiceParDefaut();
+        chargerStatistiques(false);
     }
 
     @FXML
@@ -63,20 +74,42 @@ public class StatistiquesController {
 
     @FXML
     private void chargerStatistiques() {
+        chargerStatistiques(true);
+    }
+
+    public void appliquerStatistiques(StatsService.DashboardStats stats) {
+        if (stats == null) return;
+        membresActifsLabel.setText(String.valueOf(stats.membresActifs()));
+        BigDecimal revenus = stats.revenusMoisCourant() != null ? stats.revenusMoisCourant() : BigDecimal.ZERO;
+        revenusMoisLabel.setText(revenus.toPlainString());
+        expiresMajLabel.setText(String.valueOf(stats.abonnementsExpiresMisAJour()));
+        expirent7jLabel.setText(String.valueOf(stats.abonnementsExpirantSous7Jours()));
+    }
+
+    public void chargerStatistiques(boolean synchroniserExpirations) {
         try {
-            int actifs = (membreService != null) ? membreService.listerMembresActifs().size() : 0;
+            if (statsService == null) {
+                statsService = creerStatsServiceParDefaut();
+            }
+            StatsService.DashboardStats stats = statsService.chargerStatistiques(synchroniserExpirations);
+            appliquerStatistiques(stats);
+
             LocalDate today = LocalDate.now();
             List<Abonnement> expirants = abonnementDAO.findExpirantEntre(today, today.plusDays(7));
-
-            membresActifsLabel.setText(String.valueOf(actifs));
-            revenusMoisLabel.setText(BigDecimal.valueOf(actifs * 250L).toPlainString() + ".00");
-            expiresMajLabel.setText("0");
-            expirent7jLabel.setText(String.valueOf(expirants.size()));
             expirantsList.setAll(expirants);
             statusLabel.setText("Statistiques à jour au " + today + ".");
         } catch (Exception e) {
             e.printStackTrace();
             statusLabel.setText("Erreur statistiques : " + e.getMessage());
         }
+    }
+
+    private StatsService creerStatsServiceParDefaut() {
+        StatistiquesJdbcDAO jdbcDAO = new StatistiquesJdbcDAO(
+            DEFAULT_JDBC_URL,
+            DEFAULT_JDBC_USER,
+            DEFAULT_JDBC_PASSWORD
+        );
+        return new StatsService(jdbcDAO, new AbonnementService());
     }
 }
