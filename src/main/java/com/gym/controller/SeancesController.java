@@ -29,6 +29,9 @@ import javafx.scene.control.TextField;
 
 public class SeancesController {
 
+    private static final String DEFAULT_SALLE = "Salle A";
+    private static final int DEFAULT_DUREE_MINUTES = 60;
+
     @FXML private TextField titreField;
     @FXML private ComboBox<Coach> coachCombo;
     @FXML private DatePicker dateSeancePicker;
@@ -216,6 +219,8 @@ public class SeancesController {
             seance.setTitre(titre);
             seance.setDate(date);
             seance.setHeureDebut(heure);
+            seance.setDuree(DEFAULT_DUREE_MINUTES);
+            seance.setSalle(DEFAULT_SALLE);
             seance.setCapacite(capacite);
 
             Seance cree = seanceService.creerSeance(seance, coach.getId());

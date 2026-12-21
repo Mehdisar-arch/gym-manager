@@ -23,21 +23,24 @@
                 <Insets top="18" right="20" bottom="12" left="20"/>
             </padding>
             <Label text="Gestion des séances" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <TextField fx:id="titreField" promptText="Titre (ex. BodyPump)" prefWidth="170"/>
-                <ComboBox fx:id="coachCombo" promptText="Coach" prefWidth="170"/>
-                <DatePicker fx:id="dateSeancePicker" promptText="Date"/>
-                <TextField fx:id="heureField" promptText="Heure (ex. 18:00)" prefWidth="115"/>
-                <TextField fx:id="capaciteField" promptText="Capacité max" prefWidth="110"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="titreField" promptText="Titre (ex. BodyPump)" prefWidth="145" minWidth="110"/>
+                <ComboBox fx:id="coachCombo" promptText="Coach" prefWidth="140" minWidth="110"/>
+                <DatePicker fx:id="dateSeancePicker" promptText="Date" prefWidth="135" minWidth="115"/>
+                <TextField fx:id="heureField" promptText="18:00" prefWidth="85" minWidth="70"/>
+                <TextField fx:id="capaciteField" promptText="Cap." prefWidth="70" minWidth="55"/>
                 <Button text="Créer" onAction="#handleCreerSeance"
-                        style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
-                <Button text="Actualiser" onAction="#chargerDonnees"/>
+                        minWidth="72"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-padding: 6 12;"/>
+                <Button text="Actualiser" onAction="#chargerDonnees"
+                        minWidth="92"
+                        style="-fx-padding: 6 12;"/>
             </HBox>
         </VBox>
     </top>
 
     <center>
-        <SplitPane dividerPositions="0.58">
+        <SplitPane dividerPositions="0.64">
             <items>
                 <VBox spacing="6">
                     <padding>
@@ -46,10 +49,10 @@
                     <Label text="Séances planifiées" style="-fx-font-weight: bold;"/>
                     <TableView fx:id="seancesTable" VBox.vgrow="ALWAYS">
                         <columns>
-                            <TableColumn fx:id="colTitre" text="Titre" prefWidth="140"/>
+                            <TableColumn fx:id="colTitre" text="Titre" prefWidth="135"/>
                             <TableColumn fx:id="colCoach" text="Coach" prefWidth="130"/>
                             <TableColumn fx:id="colDate" text="Date" prefWidth="105"/>
-                            <TableColumn fx:id="colHeure" text="Heure" prefWidth="80"/>
+                            <TableColumn fx:id="colHeure" text="Heure" prefWidth="75"/>
                             <TableColumn fx:id="colCapacite" text="Cap. max" prefWidth="85"/>
                         </columns>
                     </TableView>
@@ -61,18 +64,18 @@
                     </padding>
                     <Label text="Inscriptions de la séance" style="-fx-font-weight: bold;"/>
                     <HBox spacing="8" alignment="CENTER_LEFT">
-                        <ComboBox fx:id="membreCombo" promptText="Membre" prefWidth="190"/>
-                        <Button text="Inscrire" onAction="#handleInscrireMembre"/>
+                        <ComboBox fx:id="membreCombo" promptText="Membre" prefWidth="190" HBox.hgrow="ALWAYS"/>
+                        <Button text="Inscrire" onAction="#handleInscrireMembre" minWidth="78"/>
                     </HBox>
                     <TableView fx:id="inscriptionsTable" VBox.vgrow="ALWAYS">
                         <columns>
-                            <TableColumn fx:id="colInscritMembre" text="Membre" prefWidth="180"/>
-                            <TableColumn fx:id="colPresence" text="Présence" prefWidth="110"/>
+                            <TableColumn fx:id="colInscritMembre" text="Membre" prefWidth="175"/>
+                            <TableColumn fx:id="colPresence" text="Présence" prefWidth="105"/>
                         </columns>
                     </TableView>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <ComboBox fx:id="presenceCombo" prefWidth="130"/>
-                        <Button text="Marquer présence" onAction="#handleMarquerPresence"/>
+                        <Button text="Marquer présence" onAction="#handleMarquerPresence" minWidth="130"/>
                     </HBox>
                 </VBox>
             </items>

@@ -69,7 +69,7 @@ public class DashboardController {
         this.statsService = statsService;
 
         if (welcomeLabel != null && utilisateur != null) {
-            welcomeLabel.setText("Connecté : " + utilisateur.getLogin() + " (" + utilisateur.getRole() + ")");
+            welcomeLabel.setText("ConnectÃ© : " + utilisateur.getLogin() + " (" + utilisateur.getRole() + ")");
         }
         if (adminUsersButton != null) {
             adminUsersButton.setVisible(estAdministrateur);
@@ -109,7 +109,7 @@ public class DashboardController {
         if (contentArea == null) return;
         var url = getClass().getResource("/fxml/abonnements.fxml");
         if (url == null) {
-            chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements — en cours de développement.");
+            chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements â€” en cours de dÃ©veloppement.");
             return;
         }
         try {
@@ -123,17 +123,18 @@ public class DashboardController {
         } catch (IOException e) {
             e.printStackTrace();
             if (welcomeLabel != null) {
-                welcomeLabel.setText("Impossible de charger la vue Abonnements.");
+                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
+                welcomeLabel.setText("Erreur Abonnements : " + cause.getMessage());
             }
         }
     }
 
-  @FXML
+    @FXML
     private void afficherSeances() {
         if (contentArea == null) return;
         var url = getClass().getResource("/fxml/seances.fxml");
         if (url == null) {
-            chargerVueOuPlaceholder("/fxml/seances.fxml", "Module Séances — en cours de développement.");
+            chargerVueOuPlaceholder("/fxml/seances.fxml", "Module SÃ©ances â€” en cours de dÃ©veloppement.");
             return;
         }
         try {
@@ -148,14 +149,14 @@ public class DashboardController {
             e.printStackTrace();
             if (welcomeLabel != null) {
                 Throwable cause = (e.getCause() != null) ? e.getCause() : e;
-                welcomeLabel.setText("Erreur Séances : " + cause.getMessage());
+                welcomeLabel.setText("Erreur SÃ©ances : " + cause.getMessage());
             }
         }
     }
 
     @FXML
     private void afficherUtilisateurs() {
-        chargerVueOuPlaceholder("/fxml/users.fxml", "Module Utilisateurs — en cours de développement.");
+        chargerVueOuPlaceholder("/fxml/users.fxml", "Module Utilisateurs â€” en cours de dÃ©veloppement.");
     }
 
     private void chargerVueOuPlaceholder(String resourcePath, String fallbackText) {
@@ -212,7 +213,7 @@ public class DashboardController {
                 welcomeLabel.setText(
                     "Membres actifs : " + s.membresActifs()
                         + " | Revenus du mois : " + s.revenusMoisCourant()
-                        + " | Expirés MAJ : " + s.abonnementsExpiresMisAJour()
+                        + " | ExpirÃ©s MAJ : " + s.abonnementsExpiresMisAJour()
                         + " | Expirent sous 7j : " + s.abonnementsExpirantSous7Jours()
                 );
             }
@@ -222,8 +223,13 @@ public class DashboardController {
         });
 
         task.setOnFailed(event -> {
+            Throwable ex = task.getException();
+            if (ex != null) {
+                ex.printStackTrace();
+            }
             if (welcomeLabel != null) {
-                welcomeLabel.setText("Impossible de charger les statistiques (vérifiez MySQL).");
+                String msg = (ex != null && ex.getMessage() != null) ? ex.getMessage() : "erreur inconnue";
+                welcomeLabel.setText("Stats KO : " + msg);
             }
             if (statsButton != null) {
                 statsButton.setDisable(false);
