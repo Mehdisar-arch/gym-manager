@@ -41,9 +41,26 @@ public class InscriptionDAO {
     }
 
     public Optional<Inscription> findById(Long id) {
+        if (id == null) return Optional.empty();
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return Optional.ofNullable(em.find(Inscription.class, id));
+            return em.createQuery(
+                "SELECT i FROM Inscription i JOIN FETCH i.membre LEFT JOIN FETCH i.seance WHERE i.id = :id",
+                Inscription.class
+            ).setParameter("id", id).getResultStream().findFirst();
+        } finally {
+            em.close();
+        }
+    }
+
+    public List<Inscription> findBySeance(Long seanceId) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                "SELECT i FROM Inscription i JOIN FETCH i.membre LEFT JOIN FETCH i.seance " +
+                "WHERE i.seance.id = :seanceId ORDER BY i.dateInscription",
+                Inscription.class
+            ).setParameter("seanceId", seanceId).getResultList();
         } finally {
             em.close();
         }
@@ -55,11 +72,10 @@ public class InscriptionDAO {
             Long count = em.createQuery(
                 "SELECT COUNT(i) FROM Inscription i WHERE i.membre.id = :membreId AND i.seance.id = :seanceId",
                 Long.class
-            )
-            .setParameter("membreId", membreId)
-            .setParameter("seanceId", seanceId)
-            .getSingleResult();
-            return count > 0;
+            ).setParameter("membreId", membreId)
+             .setParameter("seanceId", seanceId)
+             .getSingleResult();
+            return count != null && count > 0;
         } finally {
             em.close();
         }
@@ -68,22 +84,12 @@ public class InscriptionDAO {
     public long countBySeance(Long seanceId) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return em.createQuery(
+            Long count = em.createQuery(
                 "SELECT COUNT(i) FROM Inscription i WHERE i.seance.id = :seanceId",
                 Long.class
-            ).setParameter("seanceId", seanceId).getSingleResult();
-        } finally {
-            em.close();
-        }
-    }
-
-    public List<Inscription> findBySeance(Long seanceId) {
-        EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery(
-                "SELECT i FROM Inscription i WHERE i.seance.id = :seanceId ORDER BY i.dateInscription",
-                Inscription.class
-            ).setParameter("seanceId", seanceId).getResultList();
+            ).setParameter("seanceId", seanceId)
+             .getSingleResult();
+            return count == null ? 0L : count;
         } finally {
             em.close();
         }

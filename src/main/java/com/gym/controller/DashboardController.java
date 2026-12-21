@@ -69,7 +69,7 @@ public class DashboardController {
         this.statsService = statsService;
 
         if (welcomeLabel != null && utilisateur != null) {
-            welcomeLabel.setText("ConnectÃ© : " + utilisateur.getLogin() + " (" + utilisateur.getRole() + ")");
+            welcomeLabel.setText("Connecté : " + utilisateur.getLogin() + " (" + utilisateur.getRole() + ")");
         }
         if (adminUsersButton != null) {
             adminUsersButton.setVisible(estAdministrateur);
@@ -109,7 +109,7 @@ public class DashboardController {
         if (contentArea == null) return;
         var url = getClass().getResource("/fxml/abonnements.fxml");
         if (url == null) {
-            chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements â€” en cours de dÃ©veloppement.");
+            chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements — en cours de développement.");
             return;
         }
         try {
@@ -134,7 +134,7 @@ public class DashboardController {
         if (contentArea == null) return;
         var url = getClass().getResource("/fxml/seances.fxml");
         if (url == null) {
-            chargerVueOuPlaceholder("/fxml/seances.fxml", "Module SÃ©ances â€” en cours de dÃ©veloppement.");
+            chargerVueOuPlaceholder("/fxml/seances.fxml", "Module Séances — en cours de développement.");
             return;
         }
         try {
@@ -149,14 +149,60 @@ public class DashboardController {
             e.printStackTrace();
             if (welcomeLabel != null) {
                 Throwable cause = (e.getCause() != null) ? e.getCause() : e;
-                welcomeLabel.setText("Erreur SÃ©ances : " + cause.getMessage());
+                welcomeLabel.setText("Erreur Séances : " + cause.getMessage());
+            }
+        }
+    }
+
+    @FXML
+    private void afficherStatistiques() {
+        if (contentArea == null) return;
+        var url = getClass().getResource("/fxml/statistiques.fxml");
+        if (url == null) {
+            handleRefreshStats();
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(url);
+            Parent vue = loader.load();
+            StatistiquesController controller = loader.getController();
+            if (controller != null) {
+                controller.initialiser(utilisateurConnecte, authService);
+            }
+            contentArea.getChildren().setAll(vue);
+            chargerStatistiquesAsync(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (welcomeLabel != null) {
+                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
+                welcomeLabel.setText("Erreur Statistiques : " + cause.getMessage());
             }
         }
     }
 
     @FXML
     private void afficherUtilisateurs() {
-        chargerVueOuPlaceholder("/fxml/users.fxml", "Module Utilisateurs â€” en cours de dÃ©veloppement.");
+        if (contentArea == null) return;
+        var url = getClass().getResource("/fxml/users.fxml");
+        if (url == null) {
+            chargerVueOuPlaceholder("/fxml/users.fxml", "Module Utilisateurs — en cours de développement.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(url);
+            Parent vue = loader.load();
+            UsersController controller = loader.getController();
+            if (controller != null) {
+                controller.initialiser(utilisateurConnecte, authService);
+            }
+            contentArea.getChildren().setAll(vue);
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (welcomeLabel != null) {
+                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
+                welcomeLabel.setText("Erreur Utilisateurs : " + cause.getMessage());
+            }
+        }
     }
 
     private void chargerVueOuPlaceholder(String resourcePath, String fallbackText) {
@@ -213,7 +259,7 @@ public class DashboardController {
                 welcomeLabel.setText(
                     "Membres actifs : " + s.membresActifs()
                         + " | Revenus du mois : " + s.revenusMoisCourant()
-                        + " | ExpirÃ©s MAJ : " + s.abonnementsExpiresMisAJour()
+                        + " | Expirés MAJ : " + s.abonnementsExpiresMisAJour()
                         + " | Expirent sous 7j : " + s.abonnementsExpirantSous7Jours()
                 );
             }

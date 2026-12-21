@@ -26,6 +26,39 @@ public class UtilisateurDAO {
         }
     }
 
+    public Utilisateur update(Utilisateur utilisateur) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            Utilisateur merged = em.merge(utilisateur);
+            em.getTransaction().commit();
+            return merged;
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public void deleteById(Long id) {
+        if (id == null) return;
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            Utilisateur managed = em.find(Utilisateur.class, id);
+            if (managed != null) {
+                em.remove(managed);
+            }
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public Optional<Utilisateur> findByLogin(String login) {
         EntityManager em = JPAUtil.getEntityManager();
         try {

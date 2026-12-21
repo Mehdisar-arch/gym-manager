@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gym.controller.UsersController">
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="18" right="20" bottom="12" left="20"/></padding>
+            <Label text="Gestion des utilisateurs" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="loginField" promptText="Login (ex. coach1)" prefWidth="170"/>
+                <PasswordField fx:id="passwordField" promptText="Mot de passe" prefWidth="170"/>
+                <ComboBox fx:id="roleCombo" promptText="Role" prefWidth="165"/>
+                <Button text="Creer" onAction="#handleCreerUtilisateur" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-padding: 6 12;"/>
+                <Button text="Actualiser" onAction="#chargerDonnees" style="-fx-padding: 6 12;"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.68">
+            <items>
+                <VBox spacing="6">
+                    <padding><Insets top="10" right="10" bottom="10" left="20"/></padding>
+                    <Label text="Comptes enregistres" style="-fx-font-weight: bold;"/>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="65"/>
+                            <TableColumn fx:id="colLogin" text="Login" prefWidth="180"/>
+                            <TableColumn fx:id="colRole" text="Role" prefWidth="160"/>
+                            <TableColumn fx:id="colActif" text="Statut" prefWidth="105"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                <VBox spacing="12">
+                    <padding><Insets top="10" right="20" bottom="10" left="12"/></padding>
+                    <Label text="Actions sur le compte selectionne" style="-fx-font-weight: bold;"/>
+                    <VBox spacing="6">
+                        <Label text="Changer le role"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="nouveauRoleCombo" prefWidth="165" HBox.hgrow="ALWAYS"/>
+                            <Button text="Appliquer" onAction="#handleChangerRole"/>
+                        </HBox>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Reinitialiser le mot de passe"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <PasswordField fx:id="resetPasswordField" promptText="Nouveau mot de passe" HBox.hgrow="ALWAYS"/>
+                            <Button text="Mettre a jour" onAction="#handleResetPassword"/>
+                        </HBox>
+                    </VBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Button fx:id="toggleActifButton" text="Activer / Desactiver" onAction="#handleToggleActif"/>
+                        <Button text="Supprimer" onAction="#handleSupprimer" style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+    <bottom>
+        <VBox spacing="6">
+            <padding><Insets top="10" right="20" bottom="16" left="20"/></padding>
+            <Label fx:id="statusLabel" text=""/>
+        </VBox>
+    </bottom>
+</BorderPane>

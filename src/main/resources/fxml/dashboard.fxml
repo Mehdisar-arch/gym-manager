@@ -20,7 +20,7 @@
             <Button fx:id="membresButton" text="Membres" onAction="#afficherMembres"/>
             <Button text="Abonnements" onAction="#afficherAbonnements"/>
             <Button text="Séances" onAction="#afficherSeances"/>
-            <Button fx:id="statsButton" text="Statistiques" onAction="#handleRefreshStats"/>
+            <Button fx:id="statsButton" text="Statistiques" onAction="#afficherStatistiques"/>
             <Button fx:id="adminUsersButton" text="Utilisateurs" onAction="#afficherUtilisateurs"/>
         </VBox>
     </left>

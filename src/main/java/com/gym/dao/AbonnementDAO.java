@@ -44,9 +44,16 @@ public class AbonnementDAO {
     }
 
     public Optional<Abonnement> findById(Long id) {
+        if (id == null) return Optional.empty();
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return Optional.ofNullable(em.find(Abonnement.class, id));
+            return em.createQuery(
+                "SELECT a FROM Abonnement a " +
+                "JOIN FETCH a.membre " +
+                "LEFT JOIN FETCH a.typeAbonnement " +
+                "WHERE a.id = :id",
+                Abonnement.class
+            ).setParameter("id", id).getResultStream().findFirst();
         } finally {
             em.close();
         }
@@ -72,7 +79,10 @@ public class AbonnementDAO {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             TypedQuery<Abonnement> q = em.createQuery(
-                "SELECT a FROM Abonnement a WHERE a.statut = :statut AND a.dateFin < :dateRef",
+                "SELECT DISTINCT a FROM Abonnement a " +
+                "JOIN FETCH a.membre " +
+                "LEFT JOIN FETCH a.typeAbonnement " +
+                "WHERE a.statut = :statut AND a.dateFin < :dateRef",
                 Abonnement.class);
             q.setParameter("statut", StatutAbonnement.ACTIF);
             q.setParameter("dateRef", dateRef);
@@ -86,7 +96,10 @@ public class AbonnementDAO {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             TypedQuery<Abonnement> q = em.createQuery(
-                "SELECT a FROM Abonnement a WHERE a.statut = :statut " +
+                "SELECT DISTINCT a FROM Abonnement a " +
+                "JOIN FETCH a.membre " +
+                "LEFT JOIN FETCH a.typeAbonnement " +
+                "WHERE a.statut = :statut " +
                 "AND a.dateFin BETWEEN :debut AND :fin", Abonnement.class);
             q.setParameter("statut", StatutAbonnement.ACTIF);
             q.setParameter("debut", debut);

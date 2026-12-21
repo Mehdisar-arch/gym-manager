@@ -1,6 +1,5 @@
 package com.gym.dao;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,9 +26,13 @@ public class SeanceDAO {
     }
 
     public Optional<Seance> findById(Long id) {
+        if (id == null) return Optional.empty();
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return Optional.ofNullable(em.find(Seance.class, id));
+            return em.createQuery(
+                "SELECT s FROM Seance s LEFT JOIN FETCH s.coach WHERE s.id = :id",
+                Seance.class
+            ).setParameter("id", id).getResultStream().findFirst();
         } finally {
             em.close();
         }
@@ -39,21 +42,9 @@ public class SeanceDAO {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             return em.createQuery(
-                "SELECT s FROM Seance s ORDER BY s.date, s.heureDebut",
+                "SELECT DISTINCT s FROM Seance s LEFT JOIN FETCH s.coach ORDER BY s.date, s.heureDebut",
                 Seance.class
             ).getResultList();
-        } finally {
-            em.close();
-        }
-    }
-
-    public List<Seance> findByDate(LocalDate date) {
-        EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery(
-                "SELECT s FROM Seance s WHERE s.date = :date ORDER BY s.heureDebut",
-                Seance.class
-            ).setParameter("date", date).getResultList();
         } finally {
             em.close();
         }
