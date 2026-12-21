@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gym.controller.AbonnementsController">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="18" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label text="Gestion des abonnements" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="membreCombo" promptText="Membre" prefWidth="200"/>
+                <ComboBox fx:id="typeCombo" promptText="Type d'abonnement" prefWidth="190"/>
+                <DatePicker fx:id="dateDebutPicker" promptText="Date début"/>
+                <Button text="Créer" onAction="#handleCreerAbonnement"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+                <Button text="Actualiser" onAction="#chargerDonnees"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="abonnementsTable">
+            <columns>
+                <TableColumn fx:id="colMembre" text="Membre" prefWidth="180"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="140"/>
+                <TableColumn fx:id="colDebut" text="Début" prefWidth="120"/>
+                <TableColumn fx:id="colFin" text="Fin" prefWidth="120"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="20" bottom="18" left="20"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="montantField" promptText="Montant (DH)" prefWidth="130"/>
+                <ComboBox fx:id="modePaiementCombo" promptText="Mode paiement" prefWidth="150"/>
+                <Button text="Enregistrer paiement" onAction="#handleEnregistrerPaiement"/>
+                <Button text="Annuler abonnement" onAction="#handleAnnulerAbonnement"/>
+            </HBox>
+            <Label fx:id="statusLabel" text=""/>
+        </VBox>
+    </bottom>
+</BorderPane>

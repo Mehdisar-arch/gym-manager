@@ -106,12 +106,51 @@ public class DashboardController {
 
     @FXML
     private void afficherAbonnements() {
-        chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements — en cours de développement.");
+        if (contentArea == null) return;
+        var url = getClass().getResource("/fxml/abonnements.fxml");
+        if (url == null) {
+            chargerVueOuPlaceholder("/fxml/abonnements.fxml", "Module Abonnements — en cours de développement.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(url);
+            Parent vue = loader.load();
+            AbonnementsController controller = loader.getController();
+            if (controller != null) {
+                controller.initialiser(utilisateurConnecte, authService);
+            }
+            contentArea.getChildren().setAll(vue);
+        } catch (IOException e) {
+            e.printStackTrace();
+            if (welcomeLabel != null) {
+                welcomeLabel.setText("Impossible de charger la vue Abonnements.");
+            }
+        }
     }
 
-    @FXML
+  @FXML
     private void afficherSeances() {
-        chargerVueOuPlaceholder("/fxml/seances.fxml", "Module Séances — en cours de développement.");
+        if (contentArea == null) return;
+        var url = getClass().getResource("/fxml/seances.fxml");
+        if (url == null) {
+            chargerVueOuPlaceholder("/fxml/seances.fxml", "Module Séances — en cours de développement.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(url);
+            Parent vue = loader.load();
+            SeancesController controller = loader.getController();
+            if (controller != null) {
+                controller.initialiser(utilisateurConnecte, authService);
+            }
+            contentArea.getChildren().setAll(vue);
+        } catch (IOException e) {
+            e.printStackTrace();
+            if (welcomeLabel != null) {
+                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
+                welcomeLabel.setText("Erreur Séances : " + cause.getMessage());
+            }
+        }
     }
 
     @FXML
