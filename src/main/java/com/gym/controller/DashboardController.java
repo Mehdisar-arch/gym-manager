@@ -96,11 +96,9 @@ public class DashboardController {
                 controller.initialiser(utilisateurConnecte, authService);
             }
             contentArea.getChildren().setAll(vue);
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
-            if (welcomeLabel != null) {
-                welcomeLabel.setText("Impossible de charger la vue Membres.");
-            }
+            afficherErreurVue("Membres", e);
         }
     }
 
@@ -120,12 +118,9 @@ public class DashboardController {
                 controller.initialiser(utilisateurConnecte, authService);
             }
             contentArea.getChildren().setAll(vue);
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
-            if (welcomeLabel != null) {
-                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
-                welcomeLabel.setText("Erreur Abonnements : " + cause.getMessage());
-            }
+            afficherErreurVue("Abonnements", e);
         }
     }
 
@@ -145,12 +140,9 @@ public class DashboardController {
                 controller.initialiser(utilisateurConnecte, authService);
             }
             contentArea.getChildren().setAll(vue);
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
-            if (welcomeLabel != null) {
-                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
-                welcomeLabel.setText("Erreur Séances : " + cause.getMessage());
-            }
+            afficherErreurVue("Séances", e);
         }
     }
 
@@ -167,16 +159,13 @@ public class DashboardController {
             Parent vue = loader.load();
             StatistiquesController controller = loader.getController();
             if (controller != null) {
-    controller.initialiser(utilisateurConnecte, authService, statsService);
-}
+                controller.initialiser(utilisateurConnecte, authService, statsService);
+            }
             contentArea.getChildren().setAll(vue);
             chargerStatistiquesAsync(true);
         } catch (Exception e) {
             e.printStackTrace();
-            if (welcomeLabel != null) {
-                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
-                welcomeLabel.setText("Erreur Statistiques : " + cause.getMessage());
-            }
+            afficherErreurVue("Statistiques", e);
         }
     }
 
@@ -198,10 +187,23 @@ public class DashboardController {
             contentArea.getChildren().setAll(vue);
         } catch (Exception e) {
             e.printStackTrace();
-            if (welcomeLabel != null) {
-                Throwable cause = (e.getCause() != null) ? e.getCause() : e;
-                welcomeLabel.setText("Erreur Utilisateurs : " + cause.getMessage());
-            }
+            afficherErreurVue("Utilisateurs", e);
+        }
+    }
+
+    private void afficherErreurVue(String module, Throwable e) {
+        Throwable cause = (e.getCause() != null) ? e.getCause() : e;
+        String detail = (cause.getMessage() != null && !cause.getMessage().isBlank())
+            ? cause.getMessage()
+            : cause.getClass().getSimpleName();
+
+        Label err = new Label("Erreur " + module + " : " + detail);
+        err.setWrapText(true);
+        err.setStyle("-fx-font-size: 14px; -fx-padding: 24; -fx-text-fill: #b91c1c;");
+        contentArea.getChildren().setAll(err);
+
+        if (welcomeLabel != null) {
+            welcomeLabel.setText("Erreur " + module + " : " + detail);
         }
     }
 

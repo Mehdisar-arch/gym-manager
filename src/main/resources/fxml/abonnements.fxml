@@ -24,7 +24,7 @@
             <Label text="Gestion des abonnements" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <ComboBox fx:id="membreCombo" promptText="Membre" prefWidth="220" minWidth="160"/>
-                <ComboBox fx:id="typeAbonnementCombo" promptText="Type d'abonnement" prefWidth="220" minWidth="160"/>
+                <ComboBox fx:id="typeCombo" promptText="Type d'abonnement" prefWidth="220" minWidth="160"/>
                 <DatePicker fx:id="dateDebutPicker" prefWidth="155" minWidth="135"/>
                 <Button text="Créer" onAction="#handleCreerAbonnement" minWidth="82"
                         style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-padding: 6 12;"/>
@@ -43,8 +43,8 @@
                 <columns>
                     <TableColumn fx:id="colMembre" text="Membre" prefWidth="220"/>
                     <TableColumn fx:id="colType" text="Type" prefWidth="180"/>
-                    <TableColumn fx:id="colDateDebut" text="Début" prefWidth="140"/>
-                    <TableColumn fx:id="colDateFin" text="Fin" prefWidth="140"/>
+                    <TableColumn fx:id="colDebut" text="Début" prefWidth="140"/>
+                    <TableColumn fx:id="colFin" text="Fin" prefWidth="140"/>
                     <TableColumn fx:id="colStatut" text="Statut" prefWidth="130"/>
                 </columns>
             </TableView>
@@ -57,7 +57,7 @@
                 <Insets top="6" right="20" bottom="16" left="20"/>
             </padding>
             <HBox spacing="8" alignment="CENTER_LEFT">
-                <TextField fx:id="montantPaiementField" promptText="250.00" prefWidth="140" minWidth="100"/>
+                <TextField fx:id="montantField" promptText="250.00" prefWidth="140" minWidth="100"/>
                 <ComboBox fx:id="modePaiementCombo" promptText="Mode" prefWidth="165" minWidth="130"/>
                 <Button text="Enregistrer paiement" onAction="#handleEnregistrerPaiement" minWidth="155"/>
                 <Button text="Annuler abonnement" onAction="#handleAnnulerAbonnement" minWidth="150"/>
